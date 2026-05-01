@@ -37,3 +37,7 @@ El trabajo se organizó en los siguientes subgrupos:
 ### Entrega 1
 - [Evidencia-del-trabajo](evidencia-del-trabajo-entrega-1)
 
+## Estrategia de pruebas
+
+### Entrega 1
+- [Estrategia de pruebas](estrategia-de-pruebas-entrega-1)
