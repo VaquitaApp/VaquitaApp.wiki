@@ -1,3 +1,2 @@
 ## Tareas Asignadas en Jira
-
-<img width="2000" height="787" alt="image" src="https://github.com/user-attachments/assets/fe2de5a0-4701-44b7-a3ac-b69dad8ae843" />
+<img width="1847" height="767" alt="tareas-entrega-1" src="https://github.com/user-attachments/assets/55620851-1d74-4196-a99a-c868fbf6c302" />
