@@ -24,7 +24,7 @@ El trabajo se organizó en los siguientes subgrupos:
 
 ## Documentación Técnica
 
-- [Stack Tecnológico y Arquitectura](Stack-Tecnologico)
+- [Stack Tecnológico](Stack-Tecnologico)
 - [Supuestos y Dependencias](Supuestos-y-Dependencias)
 
 ## Trabajo Realizado (Entrega 1)
