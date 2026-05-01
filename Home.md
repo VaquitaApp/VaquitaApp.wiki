@@ -27,7 +27,13 @@ El trabajo se organizó en los siguientes subgrupos:
 - [Stack Tecnológico](Stack-Tecnologico)
 - [Supuestos y Dependencias](Supuestos-y-Dependencias)
 
-## Trabajo Realizado (Entrega 1)
+## Trabajo Realizado
 
-- [Descripción del Trabajo Realizado](Descripcion-del-Trabajo-Realizado)
-- [Evidencia del Trabajo Realizado](Evidencia-del-Trabajo-Realizado)
+### Entrega 1
+- [Tareas](Tarea-entrega-1)
+
+## Evidencia del Trabajo
+
+### Entrega 1
+- [Evidencia-del-trabajo](evidencia-del-trabajo-entrega-1)
+
