@@ -21,7 +21,7 @@ A continuación, se detalla el stack tecnológico principal que da vida al proye
 ### 🗄️ Base de Datos
 * **Motor:** MongoDB 7
 * **ODM (Object Data Modeling):** Mongoose
-* **Propósito:** Almacenar documentos de manera flexible pero garantizando la integridad de los datos mediante una fuerte validación de esquemas (Schemas).
+* **Propósito:** Almacenar la información de las entidades del sistema (usuarios, fondos, aportes) de manera estructurada y flexible, garantizando la integridad condicional de los datos mediante una fuerte validación de esquemas (Schemas) por parte del servidor.
 
 ### 🛠️ Herramientas de Testing y QA
 * **Framework y Assertions:** Jest
