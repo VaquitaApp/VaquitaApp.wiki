@@ -1,14 +1,6 @@
 # Stack Tecnológico y Arquitectura
 
-Esta página describe las tecnologías utilizadas para construir **VaquitaApp** y la arquitectura sobre la que se sostiene el sistema.
-
-## Arquitectura del Sistema
-
-El proyecto sigue una arquitectura **Cliente/Servidor** con una API RESTful. La interacción entre las capas se diseña para mantener la lógica de negocio desacoplada de la interfaz de usuario, facilitando el despliegue y un testing estricto.
-
-* **Capa de Presentación (Frontend):** Responsable de la UI/UX, validaciones inmediatas (fail-fast) y comunicación asíncrona con la API.
-* **Capa de Aplicación (Backend):** Implementa el patrón de enrutadores, controladores y servicios. Procesa la lógica de negocio pesada, validación matemática de cuotas y roles.
-* **Capa de Datos:** Base de datos NoSQL documental con validación estricta de esquemas.
+Esta página describe las tecnologías utilizadas para construir **VaquitaApp**.
 
 ## Tecnologías de Aplicación
 
