@@ -3,10 +3,6 @@
 
 ## Estimación por Story Points
 
-Esta sección se presenta respectiva estimación de esfuerzo en Story Points, asignando valores del 1 al 7 según la complejidad, el tiempo requerido y los riesgos de cada tarea.
-
-### Estimación por Story Points
-
 En esta sección se presenta la respectiva estimación de esfuerzo en Story Points, utilizando la **escala de Fibonacci** (1, 2, 3, 5, 8, 13) para dimensionar adecuadamente la complejidad, el nivel de incertidumbre y el esfuerzo técnico requerido por cada tarea.
 
 #### Criterios de asignación
