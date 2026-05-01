@@ -1,6 +1,6 @@
 # VaquitaApp
 
-Bienvenido a la documentación oficial de **VaquitaApp**, plataforma desarrollada para la asignatura INF331 Pruebas de Software (Entrega 1).
+Bienvenido a la documentación oficial de **VaquitaApp**, plataforma desarrollada para la asignatura INF331 Pruebas de Software.
 
 ## Resumen del Proyecto
 
