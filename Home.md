@@ -12,3 +12,22 @@ El propósito principal del sistema es resolver el problema de la trazabilidad y
 - **Participante:** Usuario invitado a un fondo que puede aceptar o rechazar la invitación. Una vez dentro, realiza aportes y el sistema lleva el registro de su estado (al día, pendiente o en mora).
 
 Al centralizar esta información, VaquitaApp elimina la ambigüedad en los pagos informales y provee métricas visuales del progreso de recolección.
+
+## Organización del Equipo
+
+El equipo está liderado por **[Nombre del Líder]** (contacto: [correo@sansano.usm.cl]).
+
+El trabajo se organizó en los siguientes subgrupos:
+
+- **Backend & Testing:** [Nombres de los integrantes]
+- **Frontend & UI:** [Nombres de los integrantes]
+
+## Documentación Técnica
+
+- [Tecnologías y Estrategia de Pruebas](Estrategia-de-Pruebas)
+- [Supuestos y Dependencias](Supuestos-y-Dependencias)
+
+## Trabajo Realizado (Entrega 1)
+
+- [Descripción del Trabajo Realizado](Descripcion-del-Trabajo-Realizado)
+- [Evidencia del Trabajo Realizado](Evidencia-del-Trabajo-Realizado)
