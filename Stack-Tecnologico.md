@@ -30,7 +30,7 @@ A continuación, se detalla el stack tecnológico principal que da vida al proye
 * **Propósito:** Garantizar que los flujos (unitarios, integración y E2E) no tengan regresiones, permitiendo ejecutar pruebas rápidamente en memoria sin depender de servicios externos levantados.
 
 Para más detalle sobre las tecnologías de testing, leer acá:
-- [Tecnologías de testing](Tecnologías-de-testing)
+- [Tecnologías de testing](Tecnologías-y-Testing)
 
 ### ✉️ Servicios Auxiliares
 * **Correos y Notificaciones (Desarrollo):** Mailpit (SMTP localhost:1025)
