@@ -10,7 +10,7 @@ Se dividen en:
 - Supuestos de calidad (QA)
 - Reglas de negocio
 
-1. Supuestos Técnicos y de Arquitectura
+**1. Supuestos Técnicos y de Arquitectura**
 
 Definen el entorno operativo y restricciones de despliegue.
 
