@@ -80,3 +80,6 @@ Registro → Login → Crear → Invitar → Aceptar → Aportar → Pagar → c
 | Alerta de mora | Contenido cuota vs libre |
 | Notificación de cambios | Email al editar |
 | Cancelación | Email a participantes |
+
+Para más detalles sobre las pruebas realizadas, se deja a continuación el enlace al archivo csv. con todas las pruebas documentadas.
+- enlace: https://docs.google.com/spreadsheets/d/18ffjbcJOvSHrjEsE70MRz3dxS_sY5UMG/edit?usp=sharing&ouid=106604279233608179190&rtpof=true&sd=true
