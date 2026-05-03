@@ -188,3 +188,40 @@ Mitigación:
 - Ejecución serial (`--runInBand`)
 - Limpieza de DB entre tests
 - Segmentación de suites
+
+# 3. Limitaciones Identificadas y Mitigación (Deuda Técnica)
+
+El desarrollo del MVP para la Entrega 1 priorizó el núcleo funcional (CRUD + reglas de negocio críticas) por sobre infraestructura avanzada y seguridad perimetral.
+
+Esta sección documenta las limitaciones técnicas aceptadas y su plan de mitigación.
+
+---
+
+# 3.1 Restricciones de Infraestructura y Testing
+
+| ID | Limitación Técnica | Impacto en el Sistema | Estrategia de Mitigación y Roadmap |
+|----|-------------------|----------------------|-------------------------------------|
+| L1 | Degradación de MongoDB Memory Server (MMS) | Tras ~200s de ejecución, consume memoria excesiva y provoca timeouts en suites de integración | **E1:** ejecución secuencial (`--runInBand`)  **E2:** refactor de hooks Jest (`beforeAll/afterAll`) para reutilizar conexión DB |
+| L2 | Falta de Testing E2E en Frontend | Flujos UI (ej. barra de progreso) dependen de testing manual → riesgo de regresiones | **E1:** pruebas manuales documentadas  **E2:** integración de Cypress o Playwright en CI |
+| L5 | SMTP local (Mailpit) | No permite envío de emails reales a internet | **Mitigación permanente:** nodemailer es agnóstico → cambiar variables `SMTP_*` a SendGrid/AWS SES sin tocar lógica |
+
+---
+
+# 3.2 Restricciones de Funcionalidad y Negocio
+
+| ID | Limitación Técnica | Impacto en el Sistema | Estrategia de Mitigación y Roadmap |
+|----|-------------------|----------------------|-------------------------------------|
+| L3 | Pagos completamente simulados | No existe integración con pasarelas reales (Stripe, Webpay, Mach) | Se implementó patrón **Adapter** en `paymentService` → permite reemplazar mock por SDK real sin romper controladores |
+
+---
+
+# 3.3 Riesgos de Seguridad y Gestión de Sesión
+
+| ID | Limitación Técnica | Impacto en el Sistema | Estrategia de Mitigación y Roadmap |
+|----|-------------------|----------------------|-------------------------------------|
+| L4 | No existen Refresh Tokens | JWT expira en 7 días → cierre de sesión abrupto | **E2:** implementar Silent Auth con refresh tokens en cookies HttpOnly |
+| L6 | Sin Rate Limiting | APIs vulnerables a brute force y abuso (login/funds) | **E2:** agregar `express-rate-limit` con políticas por endpoint (ej. 5 req/min en auth) |
+
+---
+
+La arquitectura fue diseñada para permitir evolución sin refactor destructivo en E2.
