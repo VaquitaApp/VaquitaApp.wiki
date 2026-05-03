@@ -1,4 +1,4 @@
-## 📁 Estructura de carpetas: 
+**📁 Estructura de carpetas:** 
 
 ```
 VaquitaApp/
@@ -39,7 +39,7 @@ VaquitaApp/
 
 ---
 
-## 🧩 Modelo de Datos
+**🧩 Modelo de Datos**
 
 ```
 ┌──────────────┐     ┌──────────────────┐     ┌─────────────────┐
@@ -63,7 +63,7 @@ VaquitaApp/
                      │ accessRequests[] │
                      └──────────────────┘
 ```
-## 📊 Estados del Fondo
+**📊 Estados del Fondo**
 
 | Estado     | Descripción                                      | Transiciones                          |
 |------------|--------------------------------------------------|---------------------------------------|
@@ -72,7 +72,23 @@ VaquitaApp/
 | completed  | Meta alcanzada y pago ejecutado                  | Estado final                          |
 | closed     | Terminado manualmente por el organizador         | Estado final                          |
 
+**🔌 API REST — Endpoints Principales**
 
-**API REST - endpoints principales**
-
-
+| Método | Ruta                              | Auth        | Descripción                              |
+|--------|-----------------------------------|-------------|------------------------------------------|
+| POST   | /api/auth/register                | No          | Registro de usuario                      |
+| POST   | /api/auth/login                   | No          | Inicio de sesión                         |
+| GET    | /api/auth/me                     | Sí          | Obtener usuario autenticado              |
+| GET    | /api/funds                        | Sí          | Listar fondos del usuario                |
+| POST   | /api/funds                        | Sí          | Crear fondo                              |
+| GET    | /api/funds/:id                    | Sí          | Ver detalle del fondo                    |
+| PATCH  | /api/funds/:id                    | Sí (org)    | Editar fondo                             |
+| DELETE | /api/funds/:id                    | Sí (org)    | Eliminar fondo                           |
+| POST   | /api/funds/:id/close              | Sí (org)    | Cerrar fondo                             |
+| POST   | /api/funds/:id/pause              | Sí (org)    | Pausar fondo                             |
+| POST   | /api/funds/:id/resume             | Sí (org)    | Reanudar fondo                           |
+| POST   | /api/funds/:id/messages           | Sí (miembro)| Publicar mensaje                         |
+| POST   | /api/funds/:id/invitations        | Sí (org)    | Invitar participante                     |
+| POST   | /api/funds/:id/contributions      | Sí (miembro)| Registrar aporte                         |
+| POST   | /api/funds/:id/access-requests    | Sí          | Solicitar acceso a fondo público         |
+| GET    | /api/funds/public                 | Sí          | Directorio de fondos públicos            |
