@@ -1,4 +1,4 @@
-# 📁 Estructura del Proyecto: VaquitaApp
+## 📁 Estructura de carpetas: 
 
 ```
 VaquitaApp/
@@ -39,7 +39,7 @@ VaquitaApp/
 
 ---
 
-# 🧩 Modelo de Datos
+## 🧩 Modelo de Datos
 
 ```
 ┌──────────────┐     ┌──────────────────┐     ┌─────────────────┐
@@ -63,9 +63,6 @@ VaquitaApp/
                      │ accessRequests[] │
                      └──────────────────┘
 ```
-
-**Estructura de Carpetas**:
-
 **Estados del fondo**:
 1. Activo: recaudando aportes normalmente. Sus transiciones posibles son completado, cerrado o pausado.
 2. Pausado: temporalmente detenido (nadie aporta). Las transiciones posibles son activo.
