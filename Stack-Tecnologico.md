@@ -29,6 +29,9 @@ A continuación, se detalla el stack tecnológico principal que da vida al proye
 * **Base de Datos Efímera:** mongodb-memory-server
 * **Propósito:** Garantizar que los flujos (unitarios, integración y E2E) no tengan regresiones, permitiendo ejecutar pruebas rápidamente en memoria sin depender de servicios externos levantados.
 
+Para más detalle sobre las tecnologías de testing, leer acá:
+- [Tecnologías de testing](Tecnologías-de-testing)
+
 ### ✉️ Servicios Auxiliares
 * **Correos y Notificaciones (Desarrollo):** Mailpit (SMTP localhost:1025)
 * **Tareas Programadas:** node-cron (para alertas y recordatorios de morosidad)
