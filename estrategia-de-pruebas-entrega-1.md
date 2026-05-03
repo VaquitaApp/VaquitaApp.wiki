@@ -82,20 +82,38 @@ Registro → Login → Crear → Invitar → Aceptar → Aportar → Pagar → c
 | Cancelación | Email a participantes |
 
 ## 6. Comandos de ejecución de pruebas:
-# Suite completa serial (~228s)
-'''
+## Suite completa (modo serial)
+
+```bash
 cd server && MONGOMS_VERSION=7.0.3 npx jest --runInBand --verbose
-'''
+```
 
-# Solo una HU
-'''
+- Ejecuta toda la suite
+- Aproximadamente ~228s
+- `--runInBand` evita conflictos con MongoDB en memoria
+
+---
+
+## Ejecutar una sola HU
+
+```bash
 MONGOMS_VERSION=7.0.3 npx jest tests/integration/HU06 --verbose
-'''
+```
 
-# Nuestras 4 HU (~15s)
-'''
+- Útil para desarrollo enfocado
+- Ejecuta solo los tests de una historia de usuario
+
+---
+
+## Ejecutar múltiples HU específicas
+
+```bash
 MONGOMS_VERSION=7.0.3 npx jest tests/integration/HU06 tests/integration/HU08 tests/integration/HU09 tests/integration/HU10 --verbose
-'''
+```
+
+- Corre un subconjunto de HUs
+- Aproximadamente ~15s
+- Ideal para validar cambios rápidos
 
 Para más detalles sobre las pruebas realizadas, se deja a continuación el enlace al archivo csv. con todas las pruebas documentadas.
 - enlace: https://docs.google.com/spreadsheets/d/18ffjbcJOvSHrjEsE70MRz3dxS_sY5UMG/edit?usp=sharing&ouid=106604279233608179190&rtpof=true&sd=true
