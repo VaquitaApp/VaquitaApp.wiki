@@ -63,11 +63,16 @@ VaquitaApp/
                      │ accessRequests[] │
                      └──────────────────┘
 ```
-**Estados del fondo**:
-1. Activo: recaudando aportes normalmente. Sus transiciones posibles son completado, cerrado o pausado.
-2. Pausado: temporalmente detenido (nadie aporta). Las transiciones posibles son activo.
-3. Completado: meta alcanzada y pago ejecutado. Estado final.
-4. Cerrado: terminado manualmente por el organizador. Estado final
+## 📊 Estados del Fondo
+
+| Estado     | Descripción                                      | Transiciones                          |
+|------------|--------------------------------------------------|---------------------------------------|
+| active     | Recaudando aportes normalmente                   | → completed, closed, paused           |
+| paused     | Temporalmente detenido (nadie aporta)            | → active                              |
+| completed  | Meta alcanzada y pago ejecutado                  | Estado final                          |
+| closed     | Terminado manualmente por el organizador         | Estado final                          |
+
 
 **API REST - endpoints principales**
+
 
