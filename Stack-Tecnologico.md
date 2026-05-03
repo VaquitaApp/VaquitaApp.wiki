@@ -33,3 +33,10 @@ A continuación, se detalla el stack tecnológico principal que da vida al proye
 * **Correos y Notificaciones (Desarrollo):** Mailpit (SMTP localhost:1025)
 * **Tareas Programadas:** node-cron (para alertas y recordatorios de morosidad)
 * **Propósito:** Proveer a los usuarios de alertas transaccionales reales, con un entorno de desarrollo 100% aislable y seguro.
+
+### Herramientas de apoyo
+
+* **Git + GitHub:** Control de versiones y colaboración
+* **GitFlow:** Estrategia de branching (main, develop, feature/*, release)
+* **Nodemon:** Hot-reload del servidor de desarrollo
+* **Docker Compose:** Orquestación de contenedores (MongoDB, Mailpit, Server, Client)
