@@ -1,7 +1,7 @@
 # 📌 Supuestos y Dependencias — VaquitaApp
 Este documento centraliza las decisiones arquitectónicas, herramientas requeridas y las reglas de negocio asumidas durante el desarrollo de la entrega 1 del proyecto de VaquitaApp.
 
-**Supuestos del Sistema**
+# Supuestos del Sistema
 
 Para delimitar el alcance del desarrollo, evitar sobreingeniería y cumplir con los plazos del MVP, el equipo de ingeniería ha establecido los siguientes supuestos estructurales.
 
@@ -10,7 +10,7 @@ Se dividen en:
 - Supuestos de calidad (QA)
 - Reglas de negocio
 
-# 1. Supuestos Técnicos y de Arquitectura
+1. Supuestos Técnicos y de Arquitectura
 
 Definen el entorno operativo y restricciones de despliegue.
 
