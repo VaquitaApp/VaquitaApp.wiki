@@ -30,8 +30,8 @@ El trabajo se organizó en los siguientes subgrupos:
 
 - [Stack Tecnológico](Stack-Tecnologico)
 - [Supuestos y Dependencias](Supuestos-y-Dependencias)
-- [Guía de instalación y desarrollo]
-- [Arquitectura del proyecto]
+- [Guía de instalación y desarrollo]()
+- [Arquitectura del proyecto](Arquitectura-del-proyecto)
 
 ## Trabajo Realizado
 
