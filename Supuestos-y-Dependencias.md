@@ -10,7 +10,7 @@ Se dividen en:
 - Supuestos de calidad (QA)
 - Reglas de negocio
 
-# **1. Supuestos Técnicos y de Arquitectura**
+**1. Supuestos Técnicos y de Arquitectura**
 
 Definen el entorno operativo y restricciones de despliegue.
 
@@ -114,3 +114,77 @@ Definen la lógica del sistema para el MVP.
 - **Control anti-spam**
   → Máximo:
   - 1 email por participante/fondo/día
+
+# 2. Dependencias del Proyecto y Riesgo (tecnologías)
+
+La arquitectura de VaquitaApp se basa en un ecosistema **MERN adaptado (JavaScript/TypeScript)**.
+
+Esta sección documenta las dependencias críticas, su justificación y el nivel de riesgo asociado (Vendor Lock-in, estabilidad y operación) para la Entrega 1.
+
+---
+
+# 2.1 Infraestructura Base y Entorno de Ejecución
+
+Cimientos del sistema. Sin ellos, la aplicación no puede compilar ni ejecutarse.
+
+| Dependencia | Requerido para | Justificación Arquitectónica | Alternativa / Mitigación |
+|------------|---------------|-----------------------------|--------------------------|
+| Node.js 20+ | Runtime del sistema | Versión LTS estable con APIs modernas de V8 y mejor Event Loop | `nvm` (Node Version Manager) |
+| MongoDB 7+ | Motor NoSQL | Aggregation Framework crítico para recálculo de fondos | Docker (`mongo:7`) |
+| Mailpit | Servidor SMTP de desarrollo | Captura correos sin enviarlos a producción | Docker si falla instalación local |
+
+---
+
+# 2.2 Backend (Node.js)
+
+Librerías core del servidor.
+
+| Paquete | Propósito | Riesgo | Justificación |
+|--------|----------|--------|--------------|
+| express ^4 | Framework HTTP | Bajo | Estándar REST APIs, middlewares, routing |
+| mongoose ^8 | ODM MongoDB | Bajo | Validación de esquemas y reglas de negocio |
+| jsonwebtoken ^9 | Auth (JWT) | Bajo | Autenticación stateless |
+| bcryptjs ^2 | Hash passwords | Bajo | Evita dependencias nativas en C++ |
+| nodemailer ^6 | Envío de emails | Bajo | Integración con Mailpit vía SMTP local |
+| uuid ^9 | IDs únicos | Bajo | Tokens únicos para invitaciones |
+| node-cron ^3 | Tareas programadas | Bajo | Motor de notificaciones y morosidad |
+
+---
+
+# 2.3 Frontend (React)
+
+Librerías de UI y estado del cliente.
+
+| Paquete | Propósito | Riesgo | Justificación |
+|--------|----------|--------|--------------|
+| react ^18 | UI core | Bajo | SPA con Concurrent Mode |
+| react-router-dom ^6 | Routing | Bajo | Navegación sin recarga de página |
+| axios ^1 | HTTP client | Bajo | Interceptors para JWT automático |
+| recharts ^2 | Data visualization | Bajo | Gráficos de progreso de fondos |
+
+---
+
+# 2.4 Herramientas de Testing & QA
+
+Dependencias de desarrollo (no van a producción).
+
+| Paquete | Propósito | Riesgo | Observación |
+|--------|----------|--------|-------------|
+| jest | Testing framework | Bajo | Mocks, coverage, assertions |
+| supertest | HTTP testing | Bajo | Test E2E sin servidor real |
+| mongodb-memory-server | DB en memoria | Medio | Alto consumo RAM y riesgo de timeout |
+
+---
+
+## ⚠️ Nota de Riesgo Arquitectónico
+
+`mongodb-memory-server` presenta un **riesgo medio** debido a:
+
+- Consumo elevado de memoria RAM
+- Descarga de binarios MongoDB en runtime
+- Posibles timeouts en suites grandes
+
+Mitigación:
+- Ejecución serial (`--runInBand`)
+- Limpieza de DB entre tests
+- Segmentación de suites
