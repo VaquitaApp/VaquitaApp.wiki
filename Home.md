@@ -37,7 +37,7 @@ El trabajo se organizó en los siguientes subgrupos:
 
 ### Entrega 1
 - [Tareas](Tarea-entrega-1)
-- [Historias de Usuario](Entrega 1)
+- [Historias de Usuario](historias-de-usuario-entrega-1)
 
 ## Evidencia del Trabajo
 
