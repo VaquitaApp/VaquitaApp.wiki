@@ -4,7 +4,7 @@ Bienvenido a la documentación oficial de **VaquitaApp**, plataforma desarrollad
 
 ## Resumen del Proyecto
 
-**VaquitaApp** es una plataforma web orientada a la gestión transparente y eficiente de fondos colectivos digitales (comúnmente conocidos como "juntas", "cuotas" o "vaquitas"). Esta plataforma es desarrollada en la asignatura INF331 el semestre 1 del año 2026, Universidad técnica Federico Santa María.
+**VaquitaApp** es una plataforma web orientada a la gestión transparente y eficiente de fondos colectivos digitales (comúnmente conocidos como "juntas", "cuotas" o "vaquitas"). Esta plataforma es desarrollada en la asignatura INF331 el semestre 1 del año 2026, Universidad Técnica Federico Santa María.
 
 El propósito principal del sistema es resolver el problema de la trazabilidad y la cobranza en la organización de eventos financieros grupales. De esta manera, un proceso que hoy en día es manual (vía whatsapp, transferencias sueltas, planillas), que generan desorden y olvido de pagos, falta de visibilidad sobre quién pago y quién no, desconfianza entre participantes y que el organizador carga con toda la coordinación sin herramientas adecuadas. 
 
@@ -30,11 +30,13 @@ El trabajo se organizó en los siguientes subgrupos:
 
 - [Stack Tecnológico](Stack-Tecnologico)
 - [Supuestos y Dependencias](Supuestos-y-Dependencias)
+- [Guía de instalación y desarrollo]
 
 ## Trabajo Realizado
 
 ### Entrega 1
 - [Tareas](Tarea-entrega-1)
+- [Historias de Usuario](Entrega 1)
 
 ## Evidencia del Trabajo
 
