@@ -43,3 +43,5 @@ Para más detalle sobre las tecnologías de testing, leer acá:
 * **GitFlow:** Estrategia de branching (main, develop, feature/*, release)
 * **Nodemon:** Hot-reload del servidor de desarrollo
 * **Docker Compose:** Orquestación de contenedores (MongoDB, Mailpit, Server, Client)
+* **Factories(factories.js):** createuser(), createfund(), createContribution(). Datos consistentes.
+* **DB Helper:** connect(), clear(), disconnect(). Ciclo de vida de la BD.
