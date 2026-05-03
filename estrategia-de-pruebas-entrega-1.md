@@ -1,5 +1,9 @@
 **🧪 Tipos de Pruebas**
 
+El objetivo de las pruebas en esta primera entrega, era corroborar que se cumple en totalidad los requisitos y criterios de aceptación definidos por el equipo, de forma tal, que todo el tipo de pruebas diseñadas y ejecutadas, fueron realizadas con base en las HU establecidas.
+
+A continuación un resumen.
+
 ## 1. Pruebas Unitarias (Backend)
 Validan lógica aislada de modelos y servicios sin dependencias HTTP.
 
