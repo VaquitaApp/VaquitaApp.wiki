@@ -1,5 +1,5 @@
 
-<img width="1280" height="809" alt="ss-discord" src="https://github.com/user-attachments/assets/69193215-9c4c-4f91-a67e-0246eff9746e" />
+<img alt="ss-discord" src="https://github.com/user-attachments/assets/69193215-9c4c-4f91-a67e-0246eff9746e" />
 <img width="1280" height="809" alt="ss-jira-2" src="https://github.com/user-attachments/assets/49aa99b9-d274-413e-8411-a67111700d63" />
 <img width="1280" height="809" alt="ss-git-branches" src="https://github.com/user-attachments/assets/b4080fca-f01b-4391-83c1-9c52613388e7" />
 <img width="1280" height="776" alt="ss-proyecto-local-docker" src="https://github.com/user-attachments/assets/3106a0b5-db31-4bec-86db-fee75a6640dc" />
