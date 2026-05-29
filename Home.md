@@ -32,6 +32,7 @@ El trabajo se organizó en los siguientes subgrupos:
 - [Supuestos y Dependencias](Supuestos-y-Dependencias)
 - [Guía de instalación y desarrollo](Guía-de-instalación-y-desarrollo)
 - [Arquitectura del proyecto](Arquitectura-del-proyecto)
+- [Github Actions](Github-Actions)
 
 ## Trabajo Realizado
 
