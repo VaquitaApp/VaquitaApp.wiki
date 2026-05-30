@@ -17,7 +17,7 @@ Al centralizar esta información, VaquitaApp elimina la ambigüedad en los pagos
 
 ## Organización del Equipo
 
-El equipo está liderado por **Diego Villouta** (contacto: [correo@sansano.usm.cl]).
+El equipo está liderado por **Diego Villouta** (contacto: [diego.villouta@alumnos.usm.cl]).
 
 El trabajo se organizó en los siguientes subgrupos:
 
