@@ -36,6 +36,7 @@ compromisos pendientes de la entrega anterior.
 | Pipeline CI/CD, integraciones, cómo ejecutar, pruebas y CI | [Github Actions](Github-Actions) |
 | Mejoras en la aplicación (requerimientos nuevos y correcciones) | [Mejoras y requerimientos — Entrega 2](Mejoras-y-requerimientos-entrega-2) |
 | Problemas encontrados y soluciones | [Problemas y soluciones — Entrega 2](Problemas-y-soluciones-entrega-2) |
+| Evidencia | [Evidencia del trabajo — Entrega 2](Evidencia-del-trabajo-entrega-2) |
 
 ## Cápsula de video
 
