@@ -2,7 +2,7 @@
 
 Bienvenido a la documentación oficial de **VaquitaApp**, plataforma desarrollada para la asignatura INF331 Pruebas de Software.
 
-## Resumen del Proyecto
+## Resumen del proyecto
 
 **VaquitaApp** es una plataforma web orientada a la gestión transparente y eficiente de fondos colectivos digitales (comúnmente conocidos como "juntas", "cuotas" o "vaquitas"). Esta plataforma es desarrollada en la asignatura INF331 el semestre 1 del año 2026, Universidad Técnica Federico Santa María.
 
@@ -15,7 +15,7 @@ Para ello, el sistema define dos roles principales:
 
 Al centralizar esta información, VaquitaApp elimina la ambigüedad en los pagos informales y provee métricas visuales del progreso de recolección. Esta plataforma web permite crear y gestionar fondos colectivos digitales. El organizador crea un fondo, invita participantes y define las reglas. Cada participante ve su estado de aportes y el avance general en tiempo real. Los movimientos quedan registrados y son visibles para todos.
 
-## Organización del Equipo
+## Organización del equipo
 
 El equipo está liderado por **Diego Villouta** (contacto: [diego.villouta@alumnos.usm.cl]).
 
@@ -26,24 +26,29 @@ El trabajo se organizó en los siguientes subgrupos:
 - **FullStack:** Benjamín Paulsen
 - **FullStack:** Gaspar Navarro
 
-## Documentación Técnica
+## Documentación técnica
 
-- [Stack Tecnológico](Stack-Tecnologico)
-- [Supuestos y Dependencias](Supuestos-y-Dependencias)
+- [Stack tecnológico](Stack-Tecnologico)
+- [Supuestos y dependencias](Supuestos-y-Dependencias)
 - [Guía de instalación y desarrollo](Guía-de-instalación-y-desarrollo)
 - [Arquitectura del proyecto](Arquitectura-del-proyecto)
-- [Github Actions](Github-Actions)
+- [GitHub Actions](Github-Actions)
 
-## Trabajo Realizado
+## Trabajo realizado
 
 ### Entrega 1
 - [Tareas](Tarea-entrega-1)
-- [Historias de Usuario](historias-de-usuario-entrega-1)
+- [Historias de usuario](historias-de-usuario-entrega-1)
 
-## Evidencia del Trabajo
+### Entrega 2
+- [Entrega 2 — Integración Continua y Despliegue Continuo (CI/CD)](Entrega-2)
+- [Mejoras y requerimientos — Entrega 2](Mejoras-y-requerimientos-entrega-2)
+- [Problemas y soluciones — Entrega 2](Problemas-y-soluciones-entrega-2)
+
+## Evidencia del trabajo
 
 ### Entrega 1
-- [Evidencia-del-trabajo](evidencia-del-trabajo-entrega-1)
+- [Evidencia del trabajo](evidencia-del-trabajo-entrega-1)
 
 ## Estrategia de pruebas
 

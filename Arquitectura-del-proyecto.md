@@ -1,4 +1,6 @@
-**📁 Estructura de carpetas:** 
+# Arquitectura del proyecto
+
+## Estructura de carpetas
 
 ```
 VaquitaApp/
@@ -39,7 +41,7 @@ VaquitaApp/
 
 ---
 
-**🧩 Modelo de Datos**
+## Modelo de datos
 
 ```
 ┌──────────────┐     ┌──────────────────┐     ┌─────────────────┐
@@ -63,7 +65,7 @@ VaquitaApp/
                      │ accessRequests[] │
                      └──────────────────┘
 ```
-**📊 Estados del Fondo**
+## Estados del fondo
 
 | Estado     | Descripción                                      | Transiciones                          |
 |------------|--------------------------------------------------|---------------------------------------|
@@ -72,7 +74,7 @@ VaquitaApp/
 | completed  | Meta alcanzada y pago ejecutado                  | Estado final                          |
 | closed     | Terminado manualmente por el organizador         | Estado final                          |
 
-**🔌 API REST — Endpoints Principales**
+## API REST — endpoints principales
 
 | Método | Ruta                              | Auth        | Descripción                              |
 |--------|-----------------------------------|-------------|------------------------------------------|
@@ -92,3 +94,39 @@ VaquitaApp/
 | POST   | /api/funds/:id/contributions      | Sí (miembro)| Registrar aporte                         |
 | POST   | /api/funds/:id/access-requests    | Sí          | Solicitar acceso a fondo público         |
 | GET    | /api/funds/public                 | Sí          | Directorio de fondos públicos            |
+
+## Infraestructura y CI/CD (Entrega 2)
+
+Sección obligatoria del Anexo A: dónde corre la aplicación, dónde corre el CI y cómo se conectan.
+
+### Dónde corre la aplicación
+
+- En desarrollo, la aplicación se ejecuta de forma local: el backend (Express) y el frontend
+  (Vite/React) se levantan con scripts del proyecto, y la base de datos MongoDB corre localmente
+  o mediante Docker Compose (`docker-compose.yml`).
+- En esta entrega no hay un despliegue en producción; el alojamiento en la nube queda planificado
+  para la Entrega 3.
+
+### Dónde corre el CI
+
+- El pipeline se ejecuta en **runners gestionados por GitHub** (`ubuntu-latest`), máquinas
+  virtuales efímeras que GitHub levanta y destruye en cada ejecución.
+- No hay un servidor de CI propio que instalar o mantener (a diferencia de un Jenkins local con
+  ngrok), lo que reduce la infraestructura a cargo del equipo.
+
+### Cómo se conectan
+
+- GitHub Actions está integrado de forma nativa al repositorio: los eventos `push` y
+  `pull_request` sobre `develop` y `main` disparan el workflow automáticamente, sin webhooks
+  externos.
+- El resultado del pipeline vuelve a GitHub como *status check* asociado al commit/PR, y la
+  branch protection impide integrar si está en rojo.
+- La notificación de resultado se envía a Slack mediante un webhook entrante (secreto
+  `SLACK_WEBHOOK_URL`).
+
+### Relación con las pruebas
+
+- Las pruebas usan `mongodb-memory-server` (MongoDB en memoria), por lo que el runner no
+  necesita una base de datos externa para ejecutarlas.
+
+Detalle completo del pipeline en [GitHub Actions](Github-Actions).
