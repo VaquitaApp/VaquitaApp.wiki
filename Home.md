@@ -45,7 +45,7 @@ El trabajo se organizó en los siguientes subgrupos:
 - [Mejoras y requerimientos — Entrega 2](Mejoras-y-requerimientos-entrega-2)
 - [Problemas y soluciones — Entrega 2](Problemas-y-soluciones-entrega-2)
 
-### Entrega 2
+### Entrega 3
 [Entrega 3 — Pruebas de interfaz E2E con Puppeteer2](Entrega-3)
 
 ## Evidencia del trabajo
