@@ -16,8 +16,7 @@ Entrega 1 e integrado al pipeline CI/CD en la Entrega 2.
 
 **Puppeteer** (v22) con **Jest** como test runner.
 
-La pauta indica Selenium como opción por defecto, pero permite usar alternativas. Se eligió
-Puppeteer porque:
+Se eligió Puppeteer porque:
 
 - Ya se usa Node.js en todo el stack (server y client), por lo que no requiere un entorno
   adicional.
