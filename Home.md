@@ -33,6 +33,7 @@ El trabajo se organizó en los siguientes subgrupos:
 - [Guía de instalación y desarrollo](Guía-de-instalación-y-desarrollo)
 - [Arquitectura del proyecto](Arquitectura-del-proyecto)
 - [GitHub Actions](Github-Actions)
+- [Despliegue en AWS](Despliegue-en-AWS)
 
 ## Trabajo realizado
 
@@ -46,7 +47,8 @@ El trabajo se organizó en los siguientes subgrupos:
 - [Problemas y soluciones — Entrega 2](Problemas-y-soluciones-entrega-2)
 
 ### Entrega 3
-[Entrega 3 — Pruebas de interfaz E2E con Puppeteer2](Entrega-3)
+- [Entrega 3 — Pruebas de interfaz E2E con Puppeteer](Entrega-3)
+- [Despliegue en AWS](Despliegue-en-AWS)
 
 ## Evidencia del trabajo
 
@@ -55,6 +57,9 @@ El trabajo se organizó en los siguientes subgrupos:
 
 ### Entrega 2
 - [Evidencia del trabajo — Entrega 2](Evidencia-del-trabajo-entrega-2)
+
+### Entrega 3
+- Evidencias en la página de [Entrega 3](Entrega-3)
 
 ## Estrategia de pruebas
 

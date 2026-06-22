@@ -1,223 +1,144 @@
 # Entrega 3 — Pruebas de interfaz E2E con Puppeteer
 
-Informe de experiencia de la Entrega 3 de VaquitaApp. El objetivo de esta entrega es
-incorporar un conjunto de pruebas de interfaz (E2E/UI) sobre el MVP construido en la
-Entrega 1 e integrado al pipeline CI/CD en la Entrega 2.
+Informe de la Entrega 3 de VaquitaApp. El objetivo es incorporar pruebas de interfaz (E2E/UI) sobre el MVP de la Entrega 1, integradas al pipeline de CI/CD de la Entrega 2.
 
 ## Objetivo de la Entrega 3
 
-- Cubrir escenarios críticos de usuario final con pruebas automatizadas de extremo a extremo.
-- Integrar la ejecución de E2E al pipeline existente (GitHub Actions), de modo que cada push
-  o PR a `develop` / `main` ejecute las pruebas automáticamente.
+- Cubrir escenarios críticos de usuario final con pruebas de extremo a extremo.
+- Integrar la ejecución de E2E al pipeline (GitHub Actions): cada push o PR a `develop` / `main` corre las pruebas.
 - Marcar el build como fallido si cualquier prueba E2E falla.
 - Guardar evidencia (reportes, screenshots) y notificar el resultado a Slack.
 
 ## Herramienta E2E elegida
 
-**Puppeteer** (v22) con **Jest** como test runner.
+**Puppeteer** (v22) con **Jest** como test runner. Se eligió porque:
 
-Se eligió Puppeteer porque:
-
-- Ya se usa Node.js en todo el stack (server y client), por lo que no requiere un entorno
-  adicional.
-- Integración directa con Chromium headless, sin driver externo (ChromeDriver, geckodriver).
-- API moderna basada en Promises / async-await, compatible con el History API de React Router
-  (crítico para una SPA — ver sección de problemas).
-- Configuración mínima para CI: un único `npm install` en `e2e/` instala Chromium
-  automáticamente.
+- El stack ya usa Node.js (server y client), sin entorno adicional.
+- Integración directa con Chromium headless, sin driver externo.
+- API basada en Promises / async-await, compatible con el History API de React Router (clave para una SPA).
+- Configuración mínima para CI: un `npm install` en `e2e/` instala Chromium.
 
 ## Set de pruebas E2E
 
-Se implementaron **16 tests** distribuidos en tres suites.
+Son **12 tests** en tres suites.
 
-### Suite `auth.e2e.test.js` — Autenticación (5 tests)
-
-| ID | Descripción | Qué valida |
-|----|-------------|------------|
-| TC-E2E-AUTH-01 | Login válido redirige a /fondos | `btn-nuevo-fondo` visible + URL contiene `/fondos` |
-| TC-E2E-AUTH-02 | Contraseña incorrecta muestra error | `login-error` visible con texto de error |
-| TC-E2E-AUTH-03 | Submit deshabilitado con < 6 chars | `button.disabled === true` con contraseña "123" |
-| TC-E2E-AUTH-04 | Logout redirige a /login | `login-form` visible tras hacer logout |
-| TC-E2E-AUTH-05 | Ruta protegida sin sesión redirige | URL contiene `/login` al navegar a `/fondos` sin sesión |
-
-### Suite `funds.e2e.test.js` — Gestión de fondos (7 tests)
+### `auth.e2e.test.js` — Autenticación (4)
 
 | ID | Descripción | Qué valida |
 |----|-------------|------------|
-| TC-E2E-FUND-01 | Crear fondo libre | URL del detalle coincide con `/fondos/:id` |
-| TC-E2E-FUND-02 | Campo nombre required | `validity.valid === false` cuando está vacío |
-| TC-E2E-FUND-03 | Fondo creado aparece en listado | Nombre visible en los `fund-card` del listado |
-| TC-E2E-FUND-04 | Detalle muestra nombre correcto | `fund-detail-name` contiene el nombre exacto |
-| TC-E2E-FUND-05 | Editar nombre del fondo | `fund-detail-name` muestra el nombre editado tras guardar |
-| TC-E2E-FUND-06 | Filtrar por texto | Los cards filtrados contienen el texto buscado |
-| TC-E2E-FUND-07 | Eliminar fondo | Fondo no aparece en el listado tras confirmar eliminación |
+| TC-E2E-AUTH-01 | Login válido | Redirige a `/fondos` |
+| TC-E2E-AUTH-02 | Contraseña incorrecta | Error visible, sigue en `/login` |
+| TC-E2E-AUTH-03 | Logout | Vuelve a `/login` |
+| TC-E2E-AUTH-04 | Ruta protegida sin sesión | Redirige a `/login` |
 
-### Suite `navigation.e2e.test.js` — Navegación y directorio (4 tests)
+### `funds.e2e.test.js` — Gestión de fondos (6)
 
 | ID | Descripción | Qué valida |
 |----|-------------|------------|
-| TC-E2E-NAV-01 | Navbar muestra links principales | `nav[aria-label="Principal"]` contiene "Mis fondos" y "Directorio público" |
-| TC-E2E-NAV-02 | /directorio accesible sin login | URL permanece en `/directorio` (ruta pública) |
-| TC-E2E-NAV-03 | Directorio no muestra error de carga | Body no contiene "No se pudo cargar el directorio" |
-| TC-E2E-NAV-04 | /perfil carga la vista de perfil | URL contiene `/perfil` + contenido del perfil visible |
+| TC-E2E-FUND-01 | Crear fondo libre | URL del detalle `/fondos/:id` |
+| TC-E2E-FUND-02 | Aparece en "Mis Fondos" | El nombre figura en los cards |
+| TC-E2E-FUND-03 | Detalle correcto | Muestra el nombre exacto |
+| TC-E2E-FUND-04 | Editar nombre | El cambio persiste |
+| TC-E2E-FUND-05 | Filtro por nombre | Incluye el buscado y excluye el resto |
+| TC-E2E-FUND-06 | Eliminar fondo | Desaparece tras confirmar en el ConfirmModal |
+
+### `navigation.e2e.test.js` — Navegación (2)
+
+| ID | Descripción | Qué valida |
+|----|-------------|------------|
+| TC-E2E-NAV-01 | Directorio público | Carga sin error (cards o estado vacío) |
+| TC-E2E-NAV-02 | Perfil | Muestra los datos del usuario logueado |
 
 ### Escenarios críticos cubiertos
 
-- **Autenticación completa:** login válido, credenciales incorrectas, logout, rutas protegidas.
-- **CRUD de fondos:** crear → listar → ver detalle → editar → eliminar.
-- **Validaciones client-side:** campo requerido, botón deshabilitado por longitud mínima.
-- **Búsqueda / filtro:** debounce y filtrado por texto en el listado.
-- **Navegación:** acceso a vistas principales, rutas públicas vs. protegidas.
+- Autenticación: login válido, credenciales incorrectas, logout, rutas protegidas.
+- CRUD de fondos: crear → listar → ver detalle → editar → eliminar.
+- Búsqueda / filtro por nombre (inclusión y exclusión).
+- Navegación: directorio público y perfil.
 
 ## Cómo ejecutar localmente
 
-### Prerrequisitos — servicios activos
-
-Los tres servicios deben estar corriendo antes de ejecutar los tests.
+Forma recomendada, un comando desde la raíz:
 
 ```bash
-# Opción A — Docker Compose (recomendado)
-docker compose up -d mongodb mailpit server
-cd client && npm run dev   # frontend con Vite dev server
-
-# Opción B — todo manual
-mongod                     # MongoDB en localhost:27017
-cd server && npm run dev   # backend en localhost:3001
-cd client && npm run dev   # frontend en localhost:5173
+make e2e
 ```
 
-> **`VITE_API_URL`:** El Vite dev server necesita saber dónde está el backend.
-> Si no existe `client/.env`, todas las llamadas API van al puerto equivocado y el login falla.
->
-> ```bash
-> # client/.env  (crear si no existe — no se commitea)
-> VITE_API_URL=http://localhost:3001/api
-> ```
->
-> Reiniciar el dev server después de crear el archivo.
+Levanta el stack (MongoDB + backend + frontend) o reutiliza el que ya esté corriendo, espera a que respondan, prepara el usuario de prueba (seed), corre los 12 tests y al terminar detiene lo que haya levantado.
 
-### Ejecutar los tests
+> Requiere **Node 20** (Puppeteer 22 no corre en Node >= 23). El repo trae `.nvmrc`; con nvm/fnm basta `nvm use`.
 
-```bash
-# Primera vez — instalar dependencias de Puppeteer
-cd e2e && npm install
-
-# Crear el usuario E2E en MongoDB (repetir cada vez que se limpie la DB)
-cd e2e && node seed.js
-
-# Correr los 16 tests
-cd e2e && npm test
-
-# Con reporte guardado en e2e/reports/e2e-result.txt
-cd e2e && npm run test:report
-```
-
-### Resultado esperado
+Resultado esperado:
 
 ```
-PASS tests/auth.e2e.test.js       (5 tests)
-PASS tests/funds.e2e.test.js      (7 tests)
-PASS tests/navigation.e2e.test.js (4 tests)
-
 Test Suites: 3 passed, 3 total
-Tests:       16 passed, 16 total
+Tests:       12 passed, 12 total
 ```
 
-### Atajos con Makefile
-
-```bash
-make e2e          # instala deps + seed + corre tests
-make e2e-report   # igual pero guarda reporte en e2e/reports/
-make e2e-seed     # solo ejecuta el seed
-make e2e-install  # solo instala dependencias
-```
+Atajos: `make e2e-install` (dependencias de `e2e/`) y `make e2e-seed` (solo el seed).
 
 ## Integración con CI/CD
 
-### Dónde está el job E2E
+El pipeline (`.github/workflows/node.js.yml`) tiene tres jobs encadenados. La Entrega 3 sumó dos:
 
-El pipeline completo está en `.github/workflows/node.js.yml`. El job E2E se llama `e2e` y
-depende del job `build-and-test`: solo se ejecuta si las pruebas unitarias y el build del
-cliente pasan primero.
+- **`e2e`** (agregado en E3): corre los 12 tests de Puppeteer; depende de `build-and-test`.
+- **`deploy-staging`** (agregado en E3): despliega el backend a staging al integrar a `develop`.
 
 ```
 push / PR a develop o main
-    │
-    ▼
-[Job 1: build-and-test]
-  • Tests unitarios e integración del servidor
-  • Lint del cliente
-  • Build del cliente
-    │
-    │ solo si Job 1 pasa
-    ▼
-[Job 2: e2e]
-  • Levanta MongoDB 7 como service container
-  • Inicia el servidor Express en background
-  • Buildea el cliente con Vite → lo sirve con `serve` en puerto 5173
-  • Verifica con curl que ambos servicios responden
-  • Instala dependencias E2E y ejecuta el seed
-  • Corre los 16 tests E2E con Puppeteer
-  • Sube screenshots como artifacts (retención 7 días)
-  • Notifica resultado a Slack
+        │
+        ▼
+[build-and-test]  unitarias/integración + lint + build
+        │  (si pasa)
+        ▼
+[e2e]  levanta el stack, corre los 12 tests, sube reporte + screenshots, notifica a Slack
+        │  (si pasa, y solo en push a develop)
+        ▼
+[deploy-staging]  imagen a ECR + actualiza ECS + health check
 ```
 
-### Qué gatilla el pipeline
+Variables del job E2E: `BASE_URL` (URL del frontend que abre Puppeteer) y `VITE_API_URL` (URL del backend que el frontend inyecta en su build). La base de datos del job es aislada (`vaquitaapp_e2e`). Detalle completo en [Pipeline CI/CD (GitHub Actions)](Github-Actions).
 
-```yaml
-on:
-  push:
-    branches: [ develop, main ]
-  pull_request:
-    branches: [ develop, main ]
-```
+## Despliegue en la nube
 
-Cualquier push o PR a `develop` o `main` dispara el pipeline completo.
+La aplicación quedó desplegada en AWS (frontend en Amplify, backend en ECS, base en MongoDB Atlas), con correo real vía Brevo y deploy automático del backend a staging. Detalle en [Despliegue en AWS](Despliegue-en-AWS).
 
-### Variables de entorno críticas
-
-| Variable | Valor en CI | Por qué |
-|----------|-------------|---------|
-| `VITE_API_URL` | `http://localhost:3001/api` | Se bake en el build de Vite. Sin esta variable el login falla |
-| `BASE_URL` | `http://localhost:5173` | URL base que usan los tests de Puppeteer |
-| `MONGO_URI` | `mongodb://localhost:27017/vaquitaapp_e2e` | DB aislada para E2E, no contamina la de tests unitarios |
-| `E2E_EMAIL` / `E2E_PASSWORD` | `e2e@vaquitaapp.test` / `E2ePassword1!` | Credenciales del usuario creado por el seed |
-
-## Contenido del informe
-
-| Sección | Página |
-|---|---|
-| Documentación técnica completa (arquitectura E2E, data-testids, tests, CI) | [E2E — Cambios Entrega 3](E2E-Cambios-Entrega3) |
-| Evidencia del trabajo | [Evidencia del trabajo — Entrega 3](Evidencia-del-trabajo-entrega-3) |
-| Problemas encontrados y soluciones | [Problemas y soluciones — Entrega 3](Problemas-y-soluciones-entrega-3) |
+- App en vivo: https://develop.d2vrjru2oltydg.amplifyapp.com/
 
 ## Evidencias
 
-Las evidencias de ejecución están en la página [Evidencia del trabajo — Entrega 3](Evidencia-del-trabajo-entrega-3) e incluyen:
+Ejecución de la suite E2E completa, 12 tests en 3 suites, en verde:
 
-- Capturas de los jobs CI pasando en GitHub Actions.
-- Log completo de la ejecución de los 16 tests E2E.
-- Screenshots capturados automáticamente por el helper en caso de fallo.
-- Notificaciones Slack con el resultado del pipeline.
+![Suite E2E en consola, 12 tests passed en 3 suites](e2e-tests.png)
+
+Reporte HTML que genera cada corrida (jest-html-reporters): 12 tests, 0 fallos.
+
+![Dashboard del reporte HTML de la suite E2E](e2e-report-dashboard.png)
+
+![Detalle del reporte E2E por caso, todos Passed](e2e-report-detail.png)
+
+En CI, de cada ejecución del job `e2e` quedan el log de los 12 tests y el reporte HTML (artifact `e2e-reports`). Si un test falla, se captura un screenshot de la página en el mismo artifact, (en las corridas en verde no hay screenshots). Disponible en la pestaña [Actions](https://github.com/VaquitaApp/VaquitaApp/actions) del repositorio; ejemplo de corrida en verde: [run del pipeline](https://github.com/VaquitaApp/VaquitaApp/actions/runs/27896721039).
 
 ## Problemas encontrados y soluciones
 
-Los problemas técnicos con mayor impacto se documentan en detalle en
-[Problemas y soluciones — Entrega 3](Problemas-y-soluciones-entrega-3). Resumen:
-
 | Problema | Solución |
 |----------|----------|
-| `waitForNavigation` produce timeout en la SPA (React Router usa History API, no HTTP) | Reemplazar por `waitForSelector` del elemento destino |
-| `page.waitForURL` no disponible en Puppeteer v22 | Implementar `waitForURL` propio con `page.waitForFunction` |
-| `page.waitForTimeout` deprecado en Puppeteer v22 | Reemplazar por `await new Promise(r => setTimeout(r, ms))` |
-| `ConfirmModal` React vs `window.confirm` nativo | Agregar `data-testid` al modal e interactuar con el DOM |
-| `seed.js` importando modelo desde `server/` causa timeout (instancias de mongoose distintas) | Definir schema inline en `seed.js` usando la conexión local |
-| Ubuntu 24.04: `libasound2` renombrado a `libasound2t64` | Actualizar el nombre del paquete en el workflow |
-| Inputs `type="date"` controlados por React ignoran `page.type()` | Usar `nativeInputValueSetter` vía `page.evaluate()` |
+| `waitForNavigation` da timeout en la SPA (React Router usa History API) | Esperar el elemento destino con `waitForSelector` |
+| `page.waitForURL` no está en Puppeteer v22 | Utilidad `waitForURL` propia con `page.waitForFunction` |
+| `page.waitForTimeout` deprecado en v22 | `await new Promise(r => setTimeout(r, ms))` |
+| `ConfirmModal` de React vs `window.confirm` nativo | `data-testid` en el modal e interacción por DOM |
+| `seed.js` con timeout, instancias de mongoose distintas | Schema inline en `seed.js` con la conexión local |
+| Ubuntu 24.04: `libasound2` renombrado | Usar `libasound2t64` en el workflow |
+| Inputs `type="date"` controlados por React ignoran `page.type()` | `nativeInputValueSetter` vía `page.evaluate()` |
+| Puppeteer 22 no corre en Node >= 23 | `make e2e` usa Node 20 automáticamente |
+
+## Pendientes / mejoras futuras
+
+- **Producción:** levantar el ambiente desde `main` (segundo servicio ECS y base de datos de producción) y automatizar su deploy; hoy el deploy automático llega solo a staging.
+- **Endurecimiento para producción:** CORS acotado al dominio del frontend, acceso de red de Atlas restringido, secretos en un gestor como Secrets Manager o SSM, y dominio propio con DKIM para mejorar la entrega de correos.
+- **Cobertura E2E:** sumar flujos como aportes e invitaciones, y opcionalmente correr la suite contra el ambiente desplegado.
 
 ## Cápsula de video
 
-El video de la Entrega 3 está disponible en: *(enlace pendiente)*
-
-La cápsula cubre: herramienta E2E utilizada, set de pruebas implementado, integración con el
-pipeline, problemas encontrados y cómo se resolvieron.
+- **Video:** https://www.youtube.com/watch?v=36sDp_9hETw
+- **Presentación:** https://docs.google.com/presentation/d/15Gfcy3x4-Hck1BUPRlNcQ94y_jzNkZ-AxxSBsghIg0s/edit?usp=sharing

@@ -4,6 +4,8 @@ Para automatizar el ciclo de validación del proyecto se configuró un workflow 
 GitHub Actions (`node.js.yml`), diseñado para el monorepositorio: gestiona las carpetas
 `./client` y `./server` de forma independiente.
 
+El pipeline tiene **tres jobs encadenados**, cada uno corre solo si el anterior pasa: `build-and-test` (unitarias/integración + lint + build), `e2e` (pruebas de interfaz) y `deploy-staging` (despliegue del backend a staging). Los dos últimos se agregaron en la Entrega 3.
+
 ## Triggers
 
 El pipeline reacciona automáticamente ante eventos de Git:
@@ -42,6 +44,33 @@ El job `build-and-test` se ejecuta sobre una máquina virtual limpia (`ubuntu-la
 > de pruebas no lo utiliza (usa `mongodb-memory-server`). Es un remanente de configuración;
 > queda anotado como limpieza opcional del `node.js.yml`, fuera del alcance de esta entrega.
 
+## Job `e2e` (pruebas de interfaz con Puppeteer)
+
+Depende de `build-and-test` y corre solo si este pasa. Sus pasos:
+
+1. Levanta MongoDB 7 como service container.
+2. Inicia el backend Express en segundo plano.
+3. Construye el frontend con Vite y lo sirve en el puerto 5173.
+4. Verifica con `curl` que backend y frontend respondan.
+5. Instala las dependencias E2E y ejecuta el seed del usuario de prueba.
+6. Corre los 12 tests E2E (Puppeteer).
+7. Sube el reporte HTML y los screenshots de fallos como artifacts (retención 7 días).
+8. Notifica el resultado a Slack.
+
+Variables clave: `BASE_URL` y `VITE_API_URL`; la base de datos del job es aislada (`vaquitaapp_e2e`). El detalle de los casos está en [Entrega 3](Entrega-3).
+
+## Job `deploy-staging` (despliegue del backend a staging)
+
+Depende de `build-and-test` y `e2e`, y corre solo en push a `develop` (no en pull requests). Sus pasos:
+
+1. Autentica con AWS usando las credenciales del usuario IAM `vaquita-deploy-cli` (GitHub Secrets).
+2. Construye la imagen del backend y la sube a ECR, etiquetada con el SHA del commit.
+3. Actualiza el servicio ECS apuntándolo a la nueva imagen: lee el contenedor actual y reemplaza solo la imagen, conservando las variables de entorno.
+4. Verifica `/api/health` hasta confirmar el despliegue.
+5. Notifica el resultado a Slack.
+
+La infraestructura se describe en [Despliegue en AWS](Despliegue-en-AWS).
+
 ## Integración con GitHub
 
 - El resultado del pipeline queda asociado al commit y al PR como *status check* (verde/rojo),
@@ -68,3 +97,5 @@ secreto cifrado:
    ```yaml
    ${{ secrets.SLACK_WEBHOOK_URL }}
    ```
+
+El job `deploy-staging` usa además las credenciales de AWS como secretos: `AWS_ACCESS_KEY_ID` y `AWS_SECRET_ACCESS_KEY`, del usuario IAM `vaquita-deploy-cli` con permisos mínimos de ECR + ECS.
